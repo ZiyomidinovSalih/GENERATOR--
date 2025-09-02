@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "webhook_bot.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/webhook",
+      "dest": "/webhook_bot.py"
+    },
+    {
+      "src": "/set-webhook",
+      "dest": "/webhook_bot.py"
+    },
+    {
+      "src": "/webhook-info",
+      "dest": "/webhook_bot.py"
+    },
+    {
+      "src": "/health",
+      "dest": "/webhook_bot.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/webhook_bot.py"
+    }
+  ],
+  "env": {
+    "BOT_TOKEN": "@bot_token",
+    "ADMIN_CODE": "@admin_code",
+    "ADMIN_CHAT_ID": "@admin_chat_id"
+  },
+  "functions": {
+    "webhook_bot.py": {
+      "maxDuration": 30
+    }
+  }
+}
